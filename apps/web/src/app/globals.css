@@ -1,0 +1,9 @@
+@import 'tailwindcss';
+
+/* 임시값. 색과 글꼴은 zipmon-docs/designsystem.md가 확정되면 맞춘다. */
+@theme {
+  --container-app: 402px;
+  --color-bg-top: #ccecff;
+  --color-bg-middle: #e9eef2;
+  --color-bg-bottom: #ffffff;
+}
