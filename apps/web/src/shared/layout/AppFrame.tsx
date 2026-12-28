@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import type { ReactNode } from 'react';
 
 // 휴대폰에서는 화면을 꽉 채우고, 넓은 화면에서만 디자인 폭으로 가운데에 둔다.
 export function AppFrame({ children }: { children: ReactNode }) {

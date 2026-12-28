@@ -43,6 +43,7 @@ feature 안은 필요한 것만 만들어요.
 ```
 features/monster/
 ├── components/   화면 조각
+├── mocks/        API가 나오기 전에 쓰는 목데이터
 ├── api.ts        서버 요청과 TanStack Query 훅
 └── store.ts      Zustand 스토어
 ```
@@ -62,9 +63,9 @@ Redux의 slice 하나가 스토어 하나라고 보면 돼요. 스토어를 합�
 
 ```ts
 // features/room/store.ts
-import { create } from "zustand";
+import { create } from 'zustand';
 
-type Room = "living" | "kitchen" | "bath";
+type Room = 'living' | 'kitchen' | 'bath';
 
 type RoomStore = {
   room: Room;
@@ -72,22 +73,22 @@ type RoomStore = {
 };
 
 export const useRoomStore = create<RoomStore>()((set) => ({
-  room: "living",
+  room: 'living',
   setRoom: (room) => set({ room }),
 }));
 ```
 
 ```tsx
 // features/room/components/RoomName.tsx
-"use client";
+'use client';
 
-import { useRoomStore } from "../store";
+import { useRoomStore } from '../store';
 
 export function RoomName() {
   const room = useRoomStore((s) => s.room);
   const setRoom = useRoomStore((s) => s.setRoom);
 
-  return <button onClick={() => setRoom("bath")}>{room}</button>;
+  return <button onClick={() => setRoom('bath')}>{room}</button>;
 }
 ```
 
@@ -102,18 +103,18 @@ export function RoomName() {
 
 ```ts
 // features/monster/api.ts
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { api } from "@/shared/api/client";
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { api } from '@/shared/api/client';
 
 type Monster = { id: number; name: string; isAsleep: boolean };
 
-const monstersKey = ["monsters"];
+const monstersKey = ['monsters'];
 
 // 조회
 export function useMonsters() {
   return useQuery({
     queryKey: monstersKey,
-    queryFn: () => api<Monster[]>("/monsters"),
+    queryFn: () => api<Monster[]>('/monsters'),
   });
 }
 
@@ -121,14 +122,14 @@ export function useMonsters() {
 export function useSleepMonster() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (id: number) => api<Monster>(`/monsters/${id}/sleep`, { method: "POST" }),
+    mutationFn: (id: number) => api<Monster>(`/monsters/${id}/sleep`, { method: 'POST' }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: monstersKey }),
   });
 }
 ```
 
 - 조회는 `useQuery`, 바꾸는 요청은 `useMutation`을 써요.
-- 바꾼 뒤에는 `invalidateQueries`로 관련 목록을 다시 받아요.
+- 받은 데이터는 1분 동안 다시 요청하지 않고 그대로 써요. (`app/providers.tsx`의 `staleTime`) 그래서 바꾼 뒤에는 꼭 `invalidateQueries`로 관련 목록을 다시 받아요.
 - 화면에서는 `isPending`, `error`, 빈 목록을 모두 처리해요.
 
 서버 요청은 `shared/api/client.ts`의 `api()`를 써요. 실패하면 `status`와 `code`가 담긴 `ApiError`가 나와요.

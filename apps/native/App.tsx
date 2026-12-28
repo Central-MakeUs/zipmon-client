@@ -1,12 +1,12 @@
-import { StatusBar } from "expo-status-bar";
-import { useEffect, useRef } from "react";
-import { ActivityIndicator, BackHandler, Pressable, StyleSheet, Text, View } from "react-native";
-import { SafeAreaProvider, SafeAreaView } from "react-native-safe-area-context";
-import { WebView } from "react-native-webview";
+import { StatusBar } from 'expo-status-bar';
+import { useEffect, useRef } from 'react';
+import { ActivityIndicator, BackHandler, Pressable, StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider, SafeAreaView } from 'react-native-safe-area-context';
+import { WebView } from 'react-native-webview';
 
 const webUrl = process.env.EXPO_PUBLIC_WEB_URL;
 if (!webUrl)
-  throw new Error("EXPO_PUBLIC_WEB_URL이 없습니다. .env.example을 .env.local로 복사하세요.");
+  throw new Error('EXPO_PUBLIC_WEB_URL이 없습니다. .env.example을 .env.local로 복사하세요.');
 const source = { uri: webUrl };
 
 export default function App() {
@@ -15,7 +15,7 @@ export default function App() {
 
   useEffect(() => {
     // 안드로이드 뒤로 가기는 앱을 끄기 전에 웹의 이전 화면으로 먼저 간다.
-    const subscription = BackHandler.addEventListener("hardwareBackPress", () => {
+    const subscription = BackHandler.addEventListener('hardwareBackPress', () => {
       if (!canGoBack.current) return false;
       webView.current?.goBack();
       return true;
@@ -25,7 +25,7 @@ export default function App() {
 
   return (
     <SafeAreaProvider>
-      <SafeAreaView style={styles.fill} edges={["top"]}>
+      <SafeAreaView style={styles.fill} edges={['top']}>
         <WebView
           ref={webView}
           source={source}
@@ -60,12 +60,12 @@ export default function App() {
 
 const styles = StyleSheet.create({
   // 상태 표시줄 뒤가 web 배경의 맨 위 색과 이어지게 한다.
-  fill: { flex: 1, backgroundColor: "#ccecff" },
+  fill: { flex: 1, backgroundColor: '#ccecff' },
   cover: {
     ...StyleSheet.absoluteFill,
-    alignItems: "center",
-    justifyContent: "center",
-    backgroundColor: "#fff",
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: '#fff',
   },
   retry: { padding: 16 },
 });

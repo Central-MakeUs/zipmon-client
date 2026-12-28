@@ -14,7 +14,13 @@ pnpm web      # http://localhost:3000
 pnpm native   # 다른 터미널에서. web이 켜져 있어야 해요
 ```
 
-휴대폰의 Expo Go로 볼 때는 `apps/native/.env.local`의 `localhost`를 컴퓨터 IP로, 안드로이드 에뮬레이터는 `10.0.2.2`로 바꿔요.
+휴대폰의 Expo Go로 볼 때는 `apps/native/.env.local`의 `localhost`를 컴퓨터 IP로 바꿔요.
+
+안드로이드 에뮬레이터는 `localhost` 그대로 두고, 에뮬레이터가 완전히 켜진 뒤 아래를 실행해요. 에뮬레이터를 다시 켜면 이것도 다시 해요. (Mac 기준 경로)
+
+```bash
+~/Library/Android/sdk/platform-tools/adb reverse tcp:3000 tcp:3000
+```
 
 ## 명령어
 

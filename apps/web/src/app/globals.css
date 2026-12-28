@@ -1,4 +1,4 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 /* 임시값. 색과 글꼴은 zipmon-docs/designsystem.md가 확정되면 맞춘다. */
 @theme {
