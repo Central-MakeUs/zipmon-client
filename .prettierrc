@@ -1,0 +1,6 @@
+{
+  "singleQuote": false,
+  "plugins": ["prettier-plugin-tailwindcss"],
+  "printWidth": 100,
+  "tailwindStylesheet": "./apps/web/src/app/globals.css"
+}
