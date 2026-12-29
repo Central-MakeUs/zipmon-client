@@ -1,6 +1,6 @@
 # zipmon-client
 
-집몬 FE 레포예요. 구조는 [docs/architecture.md](docs/architecture.md), 코드 규칙은 [docs/conventions.md](docs/conventions.md)에 있어요. 작업별 이유와 결정은 [docs/dev-log/](docs/dev-log/)에 남겨요.
+집몬 FE 레포예요. 구조는 [docs/architecture.md](docs/architecture.md), 코드 규칙은 [docs/conventions.md](docs/conventions.md)에 있어요. 커밋과 브랜치·PR 규칙은 `zipmon-docs`의 [commit.md](https://github.com/Central-MakeUs/zipmon-docs/blob/develop/conventions/commit.md)와 [pr.md](https://github.com/Central-MakeUs/zipmon-docs/blob/develop/conventions/pr.md)를 따라요. 작업별 이유와 결정은 [docs/dev-log/](docs/dev-log/)에 남겨요.
 
 ## 시작하기
 
